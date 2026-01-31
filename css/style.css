@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Pretendard:wght@400;500;600;700;800;900&display=swap');
+
+/* Reset & Base */
+* { font-family: 'Pretendard', 'Inter', sans-serif; }
+body { background-color: #0a0a0a; color: #ffffff; overflow-x: hidden; }
+
+/* Components */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+}
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(254, 229, 0, 0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(254, 229, 0, 0.1);
+}
+
+.text-accent { color: #FEE500; }
+.bg-accent { background-color: #FEE500; color: #0a0a0a; }
+
+/* Grid System */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.col-span-12 { grid-column: span 12; }
+.col-span-8 { grid-column: span 8; }
+.col-span-6 { grid-column: span 6; }
+.col-span-4 { grid-column: span 4; }
+
+@media (max-width: 1024px) {
+    .col-span-8, .col-span-6, .col-span-4 { grid-column: span 12; }
+}
+
+/* Typography */
+.hero-text {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+.metric-number {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, #FEE500 0%, rgba(254, 229, 0, 0.6) 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay.active { display: flex; opacity: 1; }
+
+.modal-container {
+    width: 95%;            /* 화면 너비의 95%만 사용 (모바일 대응) */
+    max-width: 1000px;     /* 최대 1000px까지만 커짐 (PC 대응) */
+    height: 85vh;
+    max-height: 800px;
+    background: #1a1a1a;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.modal-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 16px 16px 0 0;
+}
+
+.modal-body {
+    flex: 1;
+    position: relative;
+    background-color: #0d0d0d;
+    border-radius: 0 0 16px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.modal-content-img {
+    width: 100%;         /* 너비를 부모 영역의 100%로 설정 */
+    height: 100%;        /* 높이를 부모 영역의 100%로 설정 */
+    
+    /* 중요: 비율을 유지하면서 영역 안에 이미지가 다 들어오도록 맞춤 */
+    /* 이미지가 잘리거나 찌그러지지 않게 가장 크게 보여주는 옵션입니다. */
+    object-fit: contain; 
+    
+    user-select: none;   /* 드래그 방지 */
+    
+    /* 이전의 부드러운 효과(그림자, 둥근 모서리)는 제거하여 끝까지 채웁니다. */
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+}
+
+/* HTML Content Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #1a1a1a;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #FEE500;
+}
+
+/* Nav Buttons inside Modal */
+.nav-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 20;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.2s;
+}
+.nav-btn:hover { background: #FEE500; color: #000; }
+.nav-prev { left: 20px; }
+.nav-next { right: 20px; }
+.hidden { display: none !important; }
+
+/* Image Counter */
+.image-counter {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    color: #ccc;
+    z-index: 20;
+}
+
+/* Animation & Misc */
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; opacity: 0; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+
+.skill-tag {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(254, 229, 0, 0.1);
+    color: #FEE500;
+    border: 1px solid rgba(254, 229, 0, 0.2);
+    white-space: nowrap;
+}
+.close-btn { cursor: pointer; transition: 0.3s; }
+.close-btn:hover { color: #FEE500; transform: rotate(90deg); }
+.deliverable-link { cursor: pointer; transition: 0.2s; padding: 8px 12px; border-radius: 8px; }
+.deliverable-link:hover { background: rgba(254, 229, 0, 0.1); }
+
+/* HTML 콘텐츠 보기 모드일 때 좌우 여백 확보 (화살표에 가려지지 않도록) */
+#modalHtmlContent {
+    padding-left: 60px;  /* 왼쪽 화살표 공간 확보 */
+    padding-right: 60px; /* 오른쪽 화살표 공간 확보 */
+}
+
+/* 모바일에서는 여백 줄이기 */
+@media (max-width: 768px) {
+    #modalHtmlContent {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+    /* 모바일에서 화살표 크기 줄이기 */
+    .nav-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
+    }
+}
